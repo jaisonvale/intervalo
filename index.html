@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f4ec">
+  <meta name="description" content="Notícias da escola, do bairro e do mundo em leitura rápida.">
+  <title>Intervalo - Notícias da escola</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #171821;
+      --paper: #f7f4ec;
+      --card: #fff;
+      --line: #ddd8cd;
+      --muted: #696b75;
+      --purple: #5530a4;
+      --purple-soft: #eee8fa;
+      --yellow: #f4c84b;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", Arial, sans-serif;
+    }
+    img { display: block; max-width: 100%; }
+    button, input { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .topline {
+      background: var(--ink);
+      color: #fff;
+      font-size: 12px;
+    }
+    .topline-inner, .header-inner, main, .footer-inner {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+    .topline-inner {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      opacity: .85;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247,244,236,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      min-height: 78px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Instrument Sans", sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+    }
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--purple);
+      color: #fff;
+      font-size: 22px;
+    }
+    nav {
+      display: flex;
+      gap: 4px;
+      margin-left: auto;
+    }
+    nav a {
+      padding: 8px 11px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    nav a:hover, nav a.active {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+    .search {
+      width: 190px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      padding: 0 14px;
+      outline: none;
+    }
+    .search:focus { border-color: var(--purple); }
+    .menu-button { display: none; }
+
+    .breaking {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 22px 0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      padding: 10px 12px;
+      overflow: hidden;
+    }
+    .breaking-label {
+      flex: none;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #fff;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .breaking-items {
+      display: flex;
+      gap: 24px;
+      white-space: nowrap;
+      overflow-x: auto;
+      font-size: 13px;
+    }
+    .breaking-items a:hover { color: var(--purple); }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(260px, .75fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .hero-card, .side-card, .news-card {
+      border: 1px solid var(--line);
+      background: var(--card);
+      overflow: hidden;
+    }
+    .hero-card {
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      min-height: 420px;
+    }
+    .hero-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      min-width: 0;
+      object-fit: contain;
+      object-position: center;
+      background: #e4dfd3;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      padding: 24px;
+    }
+    .category {
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { font-family: "Instrument Sans", sans-serif; }
+    h1 {
+      margin: 12px 0 14px;
+      font-size: clamp(28px, 3.5vw, 44px);
+      line-height: 1;
+      letter-spacing: -.04em;
+      overflow-wrap: break-word;
+    }
+    .hero-copy p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .meta {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .side-card {
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .side-card h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .side-item {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 13px 0;
+      border-top: 1px solid var(--line);
+      line-height: 1.25;
+    }
+    .side-item span {
+      color: var(--purple);
+      font-family: "Instrument Sans", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+    }
+    .side-item strong { font-size: 14px; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin: 48px 0 16px;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 10px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: 26px;
+    }
+    .filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter {
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .filter.active, .filter:hover {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .news-card {
+      border-radius: 12px;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .news-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(23,24,33,.08);
+    }
+    .news-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #e4dfd3;
+    }
+    .news-copy { padding: 18px; }
+    .news-copy h3 {
+      margin: 8px 0;
+      font-size: 20px;
+      line-height: 1.15;
+    }
+    .news-copy p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    footer {
+      margin-top: 56px;
+      background: var(--ink);
+      color: #fff;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 34px 0;
+      font-size: 13px;
+    }
+    .footer-inner strong { font-size: 17px; }
+
+    @media (max-width: 900px) {
+      nav, .search { display: none; }
+      .menu-button {
+        display: block;
+        margin-left: auto;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: #fff;
+        width: 42px;
+        height: 42px;
+      }
+      nav.open {
+        display: grid;
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        top: 78px;
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--paper);
+        padding: 10px;
+        box-shadow: 0 12px 30px rgba(23,24,33,.12);
+      }
+      .hero-layout { grid-template-columns: 1fr; }
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .topline-inner, .header-inner, main, .footer-inner { width: min(100% - 24px, 1120px); }
+      .topline-inner span:last-child { display: none; }
+      .header-inner { min-height: 66px; }
+      nav.open { top: 66px; }
+      .breaking { margin: 14px 0; }
+      .hero-card { grid-template-columns: 1fr; }
+      .hero-card img { height: auto; }
+      .hero-copy { padding: 24px 20px 28px; }
+      h1 { font-size: 36px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 12px; }
+      .news-grid { grid-template-columns: 1fr; }
+      .news-card img { height: 220px; }
+      .footer-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">
+    <div class="topline-inner">
+      <span id="date"></span>
+      <span>Edição nº 128 · Feito por estudantes</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Intervalo, página inicial">
+        <span class="brand-mark">I</span>
+        <span>Intervalo</span>
+      </a>
+      <nav id="nav" aria-label="Editorias">
+        <a class="active" href="#">Início</a>
+        <a href="#noticias" data-filter-link="escola">Escola</a>
+        <a href="#noticias" data-filter-link="esportes">Esportes</a>
+        <a href="#noticias" data-filter-link="cultura">Cultura</a>
+        <a href="#noticias" data-filter-link="tecnologia">Tecnologia</a>
+        <a href="#noticias" data-filter-link="futuro">Futuro</a>
+      </nav>
+      <input class="search" id="search" type="search" placeholder="Buscar notícia" aria-label="Buscar notícia">
+      <button class="menu-button" id="menuButton" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="breaking">
+      <span class="breaking-label">Plantão</span>
+      <div class="breaking-items">
+        <a href="#noticias">Simulado ENEM abre inscrições</a>
+        <a href="#noticias">Biblioteca amplia horário</a>
+        <a href="#noticias">Festival do Pátio começa esta semana</a>
+      </div>
+    </div>
+
+    <section class="hero-layout" aria-label="Manchete do dia">
+      <article class="hero-card">
+        <img src="alunos.png" alt="Alunos de desenvolvimento de sistemas">
+        <div class="hero-copy">
+          <span class="category">Educação</span>
+          <h1>Alunos apresentam projetos</h1>
+          <p>A turma de Desenvolvimento de Sistemas mostra os trabalhos que criou durante o curso.</p>
+          <div class="meta">Por Jhulia</div>
+        </div>
+      </article>
+
+      <aside class="side-card">
+        <h2>Em alta</h2>
+        <a class="side-item" href="#noticias"><span>1</span><strong>Final do interclasse decide o título nos pênaltis</strong></a>
+        <a class="side-item" href="#noticias"><span>2</span><strong>Peça “Sonhos em Pé” estreia nesta sexta</strong></a>
+        <a class="side-item" href="#noticias"><span>3</span><strong>Equipe de robótica leva ouro na regional</strong></a>
+        <a class="side-item" href="#noticias"><span>4</span><strong>App feito por alunos avisa a chegada do ônibus</strong></a>
+        <a class="side-item" href="#noticias"><span>5</span><strong>Feira de cursos e bolsas acontece no sábado</strong></a>
+      </aside>
+    </section>
+
+    <section id="noticias">
+      <div class="section-heading">
+        <h2>Últimas notícias</h2>
+        <div class="filters" aria-label="Filtrar notícias">
+          <button class="filter active" type="button" data-filter="todas">Todas</button>
+          <button class="filter" type="button" data-filter="escola">Escola</button>
+          <button class="filter" type="button" data-filter="esportes">Esportes</button>
+          <button class="filter" type="button" data-filter="cultura">Cultura</button>
+          <button class="filter" type="button" data-filter="tecnologia">Tecnologia</button>
+          <button class="filter" type="button" data-filter="futuro">Futuro</button>
+        </div>
+      </div>
+
+      <div class="news-grid" id="newsGrid">
+        <article class="news-card" data-category="esportes" data-title="Final do interclasse decide o título nos pênaltis">
+          <img src="https://cdn.enter.pro/resources/uid_100737193/intervalo-futsal_07617044.png" alt="Final do interclasse">
+          <div class="news-copy"><span class="category">Esportes</span><h3>Final do interclasse decide o título nos pênaltis</h3><p>O 3º A levou a taça depois de empatar a partida nos minutos finais.</p></div>
+        </article>
+        <article class="news-card" data-category="cultura" data-title="Peça Sonhos em Pé estreia na sexta">
+          <img src="https://cdn.enter.pro/resources/uid_100737193/intervalo-teatro_e6baa569.png" alt="Estudantes ensaiando peça">
+          <div class="news-copy"><span class="category">Cultura</span><h3>Peça “Sonhos em Pé” estreia na sexta</h3><p>A montagem reúne teatro, música ao vivo e projeções feitas no laboratório.</p></div>
+        </article>
+        <article class="news-card" data-category="tecnologia" data-title="Equipe de robótica leva ouro na regional">
+          <img src="https://cdn.enter.pro/resources/uid_100737193/intervalo-robotica_4c695393.png" alt="Equipe de robótica">
+          <div class="news-copy"><span class="category">Tecnologia</span><h3>Equipe de robótica leva ouro na regional</h3><p>O protótipo de coleta seletiva reconhece resíduos em menos de dois segundos.</p></div>
+        </article>
+        <article class="news-card" data-category="escola" data-title="Biblioteca amplia horário até 18h30">
+          <div class="news-copy"><span class="category">Escola</span><h3>Biblioteca amplia horário até 18h30</h3><p>O espaço ganha clube de leitura semanal e mais títulos para empréstimo.</p></div>
+        </article>
+        <article class="news-card" data-category="cultura" data-title="Muro do bloco sul vira galeria de grafite">
+          <img src="https://cdn.enter.pro/resources/uid_100737193/intervalo-grafite_e779cd1f.png" alt="Muro pintado com grafite">
+          <div class="news-copy"><span class="category">Cultura</span><h3>Muro do bloco sul vira galeria de grafite</h3><p>Sete estudantes pintaram 12 metros de muro com ajuda do grêmio.</p></div>
+        </article>
+        <article class="news-card" data-category="futuro" data-title="Feira de cursos técnicos e bolsas acontece no sábado">
+          <div class="news-copy"><span class="category">Futuro</span><h3>Feira de cursos técnicos e bolsas acontece no sábado</h3><p>Sete instituições oferecem orientação sobre cursos, documentos e gratuidade.</p></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>Intervalo</strong>
+      <span>Portal de notícias da escola · Feito por Jhulia, Diego, Ana, Maria leticia, Larissa, Mauro e Hiago</span>
+    </div>
+  </footer>
+
+  <script>
+    const date = document.querySelector("#date");
+    date.textContent = new Intl.DateTimeFormat("pt-BR", {
+      weekday: "long",
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    }).format(new Date());
+
+    const menuButton = document.querySelector("#menuButton");
+    const nav = document.querySelector("#nav");
+    menuButton.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.textContent = open ? "×" : "☰";
+    });
+
+    const cards = [...document.querySelectorAll(".news-card")];
+    const filters = [...document.querySelectorAll(".filter")];
+    const search = document.querySelector("#search");
+
+    function applyFilters() {
+      const active = document.querySelector(".filter.active").dataset.filter;
+      const term = search.value.trim().toLowerCase();
+      cards.forEach((card) => {
+        const categoryMatch = active === "todas" || card.dataset.category === active;
+        const searchMatch = !term || card.dataset.title.toLowerCase().includes(term);
+        card.hidden = !(categoryMatch && searchMatch);
+      });
+    }
+
+    filters.forEach((button) => {
+      button.addEventListener("click", () => {
+        filters.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+        applyFilters();
+      });
+    });
+    search.addEventListener("input", applyFilters);
+
+    document.querySelectorAll("[data-filter-link]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const button = document.querySelector(`[data-filter="${link.dataset.filterLink}"]`);
+        if (button) button.click();
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+  </script>
+</body>
+</html>
